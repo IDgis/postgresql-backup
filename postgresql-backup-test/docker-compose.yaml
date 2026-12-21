@@ -6,11 +6,11 @@ services:
       POSTGRES_PASSWORD: postgres
 
   sftp:
-    image: atmoz/sftp
+    image: atmoz/sftp:alpine@sha256:4cb76cde79548347a17f4ff6c047c434bd138df9800376a93b374fd06c211005
     command: sftp_user:sftp_password:::backup
 
   backup:
-    image: idgis/postgresql-backup
+    image: ghcr.io/idgis/postgresql-backup:latest@sha256:491405abc3e513a094d550aaa46c164c705abd7b0399901ceb0f884f76b57224
     restart: always
     environment:
       # format: $DB_HOST:$DB_PORT:$DB_NAME:$DB_USER:$DB_PASSWORD:$POSTGRESQL_VERSION
