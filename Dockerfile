@@ -1,10 +1,11 @@
-FROM ubuntu:24.04@sha256:728785b59223d755e3e5c5af178fab1be7031f3522c5ccd7a0b32b80d8248123
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 RUN \
 	apt-get update \
-	&& apt-get install -y curl gnupg \
-	&& echo deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main > /etc/apt/sources.list.d/pgdg.list \
-	&& curl https://www.postgresql.org/media/keys/ACCC4CF8.asc | tee /etc/apt/trusted.gpg.d/postgresql.asc \
+	&& apt-get install -y --no-install-recommends \
+		ca-certificates \
+		postgresql-common \
+	&& /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y \
 	&& apt-get update \
 	&& apt-get install -y --no-install-recommends \
 		cron \
