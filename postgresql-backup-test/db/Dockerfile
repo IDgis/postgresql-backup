@@ -1,3 +1,3 @@
-FROM postgres:15@sha256:dc4093953f104054d485ef4829eb20b7e72d7aec8851de75408333d4002f9dcd
+FROM postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
 
 COPY init.sql /docker-entrypoint-initdb.d
