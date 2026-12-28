@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: postgres
 
   sftp:
-    image: atmoz/sftp:alpine@sha256:4cb76cde79548347a17f4ff6c047c434bd138df9800376a93b374fd06c211005
+    image: atmoz/sftp:alpine@sha256:cf3fbb95fb4577657af5962164a3dc020df68d56ad416014f5b9fafdec62dbb3
     command: sftp_user:sftp_password:::backup
 
   backup:
